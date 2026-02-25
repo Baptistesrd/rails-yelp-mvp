@@ -18,3 +18,8 @@ require "faker"
   restaurant.save!
 
 end
+
+5.times do
+  review = Review.new(
+    content: Faker::TvShows::BigBangTheory.quote)
+end

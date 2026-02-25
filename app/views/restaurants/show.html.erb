@@ -1,11 +1,18 @@
-<h1>Here is: <%= @restaurant.name %></h1>
+<div class="card p-4">
+  <h1><%= @restaurant.name %></h1>
+  <p><i class="text-muted"><%= @restaurant.category %></i></p>
+  <p><strong>Address:</strong> <%= @restaurant.address %></p>
+  <p><strong>Phone:</strong> <%= @restaurant.phone_number %></p>
+</div>
 
-<h3>All the info can be displayed there :</h3>
+<h3 class="mt-4">Reviews</h3>
+<ul class="list-group mb-3">
+  <% @restaurant.reviews.each do |review| %>
+    <li class="list-group-item">
+      <strong><%= review.rating %> / 5</strong> - <%= review.content %>
+    </li>
+  <% end %>
+</ul>
 
-<p>Address: <%= @restaurant.address%><p>
-
-<p>Category: <%= @restaurant.category%><p>
-
-<p>Phone Number: <%= @restaurant.phone_number%><p>
-
-<%= link_to "Back to restaurant list", restaurants_path %>
+<%= link_to "Write a review", new_restaurant_review_path(@restaurant), class: "btn btn-outline-dark" %>
+<%= link_to "Edit", "#", class: "btn btn-light" %> <%= link_to "Back", restaurants_path, class: "ms-3" %>

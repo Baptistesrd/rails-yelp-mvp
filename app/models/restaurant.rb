@@ -7,3 +7,4 @@ class Restaurant < ApplicationRecord
   validates :phone_number, presence: true
   validates :category, presence: true, inclusion: { in: CATEGORIES }
 end
+
