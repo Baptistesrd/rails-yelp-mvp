@@ -21,5 +21,7 @@ end
 
 5.times do
   review = Review.new(
-    content: Faker::TvShows::BigBangTheory.quote)
+    content: Faker::TvShows::BigBangTheory.quote,
+    restaurant: restaurant)
+  review.save!
 end
